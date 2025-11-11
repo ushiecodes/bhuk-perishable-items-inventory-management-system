@@ -1,5 +1,3 @@
-from db.server import connection
-
 def menu(connection, owner_id,):
     while True:
         print("\n--- Inventory Management Menu ---")
