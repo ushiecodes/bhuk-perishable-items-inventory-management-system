@@ -1,4 +1,4 @@
-from db import server
+from db.server import connection
 
 #<----------------<<FHOMEPAGE FUNCTION>>------------------>
 
@@ -26,4 +26,4 @@ def homePage(connection):
 
 #<----------------<<HOMEPAGE FUNCTION CALLING>>------------------>
 
-homePage(server.connection)
+homePage(connection)
