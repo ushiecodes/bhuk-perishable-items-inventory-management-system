@@ -1,6 +1,6 @@
 import bcrypt
-from db.query import readQuery, executeQuery
-from src.menu import menu
+from ..db.query import readQuery, executeQuery
+from ..src.menu import menu
 
 #<----------------<<SIGNUP FUNCTION>>------------------>
 
