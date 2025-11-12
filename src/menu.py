@@ -1,5 +1,5 @@
 from ..utils.insertItems import insert_items
-
+from ..utils.viewInventory import view_inventory
 #<----------------<<MENU FUNCTION>>------------------>
 def menu(connection, owner_id,):
     while True:
@@ -19,7 +19,7 @@ def menu(connection, owner_id,):
             insert_items(connection, owner_id)
         elif choice == '2':
             print("View Inventory selected.")
-            #view_inventory(connection, owner_id)
+            view_inventory(connection, owner_id)
         elif choice == '3':
             print("Edit Inventory selected.")
             #edit_inventory(connection, owner_id)
