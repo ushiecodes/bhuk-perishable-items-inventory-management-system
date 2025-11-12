@@ -1,3 +1,6 @@
+from ..utils.insertItems import insert_items
+
+#<----------------<<MENU FUNCTION>>------------------>
 def menu(connection, owner_id,):
     while True:
         print("\n--- Inventory Management Menu ---")
@@ -13,7 +16,7 @@ def menu(connection, owner_id,):
 
         if choice == '1':
             print("Insert Items selected.")
-            #insert_items(connection, owner_id)
+            insert_items(connection, owner_id)
         elif choice == '2':
             print("View Inventory selected.")
             #view_inventory(connection, owner_id)
