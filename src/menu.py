@@ -1,8 +1,3 @@
-from ..utils.insertItems import insert_items
-from ..utils.viewInventory import view_inventory
-from ..utils.editInventory import edit_inventory
-from ..utils.deleteInventory import delete_items
-
 #<----------------<<MENU FUNCTION>>------------------>
 
 def menu(connection, owner_id,):
@@ -32,9 +27,17 @@ def menu(connection, owner_id,):
             delete_items(connection, owner_id)
         elif choice =='5':
             print("View Subscriptions Selected")
-            #view_subscriptions(connection, owner_id)
+            view_subscriptions(connection, owner_id)
         elif choice == 'q':
             print("Exiting. Goodbye!")
             break
         else:
             print("Invalid option. Please try again.")
+
+#<----------------<<UTILITY IMPORTS>>------------------>
+
+from ..utils.insertItems import insert_items
+from ..utils.viewInventory import view_inventory
+from ..utils.editInventory import edit_inventory
+from ..utils.deleteInventory import delete_items
+from ..utils.viewSubscriptions import view_subscriptions

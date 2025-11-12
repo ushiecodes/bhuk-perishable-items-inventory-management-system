@@ -1,5 +1,5 @@
 import bcrypt
-from ..db.query import readQuery, executeQuery
+from ..db.query import readQuery
 from ..src.menu import menu
 
 #<----------------<<LOGIN FUNCTION>>------------------>

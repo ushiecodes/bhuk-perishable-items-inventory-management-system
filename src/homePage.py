@@ -26,10 +26,13 @@ def homePage(connection):
         else:
             print("Invalid choice. Please select a valid option.")
 
-#<----------------<<HOMEPAGE FUNCTION CALLING>>------------------>
+#<----------------<<HOMEPAGE & SERVER FUNCTION CALLING>>------------------>
 
-if __name__ == "__main__":
+try:
     connection = connect_to_database()
+    print(connection)
     if connection:
         homePage(connection)
         connection.close()
+except Exception as e:
+    print(f"An error occurred: {e}")

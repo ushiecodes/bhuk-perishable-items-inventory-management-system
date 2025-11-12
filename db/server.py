@@ -23,9 +23,8 @@ def connect_to_database():
         print(f"Error: {e}")
     return connection
 
-#<----------------<<SERVER CONNECTION FUNCTION CALLING>>------------------>
-if __name__ == '__main__':
-    connection = connect_to_database()
-    if connection is None:
-        print("Failed to connect to the database. Please check your connection settings.")
-        exit(1)
+# #<----------------<<SERVER CONNECTION FUNCTION CALLING>>------------------>
+# connection = connect_to_database()
+# if connection is None:
+#     print("Failed to connect to the database. Please check your connection settings.")
+#     exit(1)
