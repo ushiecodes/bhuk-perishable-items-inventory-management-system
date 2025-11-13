@@ -1,0 +1,79 @@
+
+CREATE TABLE user (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password CHAR(60) NOT NULL,
+);
+
+CREATE TABLE subscription (
+    subscriber_id INT,
+    plan_type ENUM('Monthly', 'Half-Yearly', 'Yearly') NOT NULL,
+    start_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    end_date TIMESTAMP,
+    PRIMARY KEY (subscriber_id),
+    FOREIGN KEY (subscriber_id) REFERENCES user(user_id)
+);
+
+CREATE TABLE inventory (
+    owner_id INT,
+    item_id INT AUTO_INCREMENT UNIQUE,
+    item_name VARCHAR(255),
+    item_quantity INT,
+    item_price DECIMAL(10, 2),
+    mfg_date DATE,
+    exp_date DATE,
+    total_price DECIMAL(10, 2),
+    status ENUM('active', 'deleted') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    modified_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (owner_id, item_id),
+    FOREIGN KEY (owner_id) REFERENCES user(user_id)
+);
+
+//----------------------------------------------------------------------------------------------------------
+
+IF CAPACITY attribute is implemented in user table:
+    capacity INT DEFAULT 0
+
+TRIGGER for INSERT
+
+CREATE TRIGGER after_inventory_insert
+AFTER INSERT ON inventory
+FOR EACH ROW
+BEGIN
+    IF NEW.status = 'active' THEN
+        UPDATE user
+        SET capacity = capacity + 1
+        WHERE user_id = NEW.owner_id;
+    END IF;
+END;
+
+TRIGGER for UPDATE
+
+CREATE TRIGGER after_inventory_update
+AFTER UPDATE ON inventory
+FOR EACH ROW
+BEGIN
+    IF OLD.status = 'active' AND NEW.status = 'deleted' THEN
+        UPDATE user
+        SET capacity = capacity - 1
+        WHERE user_id = NEW.owner_id;
+    ELSEIF OLD.status = 'deleted' AND NEW.status = 'active' THEN
+        UPDATE user
+        SET capacity = capacity + 1
+        WHERE user_id = NEW.owner_id;
+    END IF;
+END;
+
+TRIGGER for DELETE
+
+CREATE TRIGGER after_inventory_delete
+AFTER DELETE ON inventory
+FOR EACH ROW
+BEGIN
+    IF OLD.status = 'active' THEN
+        UPDATE user
+        SET capacity = capacity - 1
+        WHERE user_id = OLD.owner_id;
+    END IF;
+END;
